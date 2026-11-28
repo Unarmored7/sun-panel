@@ -626,7 +626,7 @@ function handleAddItem(itemIconGroupId?: number) {
   color: var(--usagi-text-main, #3A3131);
 }
 .feedback-text strong {
-  color: var(--usagi-pink-dark, #C2597F);
+  color: var(--usagi-pink-dark, #B0436B);
 }
 .feedback-clear-btn {
   display: inline-flex;
@@ -636,7 +636,7 @@ function handleAddItem(itemIconGroupId?: number) {
   border-radius: 9999px;
   border: none;
   background: rgba(255, 255, 255, 0.85);
-  color: var(--usagi-pink-dark, #C2597F);
+  color: var(--usagi-pink-dark, #B0436B);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;

@@ -100,11 +100,11 @@ const brandTitle = computed(() => {
   top: 0;
   z-index: 50;
   width: 100%;
-  height: 54px;
-  background-color: var(--usagi-brown-footer, #8A7A6A);
+  height: var(--usagi-header-height, 54px);
+  background-color: var(--usagi-brown-header, #766657);
   color: #FFFFFF;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 2px 10px rgba(58, 49, 49, 0.10);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -112,7 +112,7 @@ const brandTitle = computed(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1360px;
+  max-width: var(--usagi-container-max, 1320px);
   height: 100%;
   margin: 0 auto;
   padding: 0 16px;

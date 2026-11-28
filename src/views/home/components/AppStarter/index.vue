@@ -122,7 +122,7 @@ onUnmounted(() => {
     >
       <template #header>
         <div class="flex items-center select-none" @click="collapsed = !collapsed">
-          <div class="text-3xl cursor-pointer text-[#C2597F]">
+          <div class="text-3xl cursor-pointer text-[var(--usagi-pink-dark)]">
             <SvgIcon class=" transition-all duration-500" :icon="collapsed ? 'tabler-layout-sidebar-right-collapse-filled' : 'tabler-layout-sidebar-left-collapse-filled'" />
           </div>
           <div class="ml-2 font-medium">
@@ -158,7 +158,7 @@ onUnmounted(() => {
                     <div
                       class="p-[10px] rounded-xl mb-[6px] font-medium cursor-pointer flex items-center transition-all duration-200"
                       :class="componentName === item.componentName
-                        ? 'bg-pink-100/80 text-[#C2597F] font-semibold shadow-xs'
+                        ? 'bg-pink-100/80 text-[var(--usagi-pink-dark)] font-semibold shadow-xs'
                         : 'bg-white text-[var(--usagi-text-main)] hover:bg-pink-50'"
                     >
                       <div class="flex items-center justify-center">

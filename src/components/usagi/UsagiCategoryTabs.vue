@@ -273,15 +273,15 @@ onUnmounted(() => {
 }
 
 .usagi-tab-item:hover {
-  color: var(--usagi-pink-dark, #C2597F);
+  color: var(--usagi-pink-dark, #B0436B);
   background: var(--usagi-pink-wash, rgba(255, 183, 206, 0.18));
 }
 
 .usagi-tab-item.is-active {
   background: var(--usagi-pink-primary, #FFB7CE);
-  color: #FFFFFF;
+  color: var(--usagi-text-main, #3A3131);
   font-weight: 600;
-  box-shadow: 0 2px 10px rgba(255, 183, 206, 0.45);
+  box-shadow: 0 2px 10px rgba(255, 183, 206, 0.40);
 }
 
 .tab-badge {
@@ -295,7 +295,7 @@ onUnmounted(() => {
   font-size: 10.5px;
   font-weight: 600;
   line-height: 1;
-  background: rgba(227, 216, 200, 0.5);
+  background: rgba(227, 216, 200, 0.55);
   color: var(--usagi-text-main, #3A3131);
   transition: all 0.2s ease;
 }
@@ -306,8 +306,8 @@ onUnmounted(() => {
 }
 
 .usagi-tab-item.is-active .tab-badge {
-  background: rgba(255, 255, 255, 0.32);
-  color: #FFFFFF;
+  background: rgba(58, 49, 49, 0.12);
+  color: var(--usagi-text-main, #3A3131);
 }
 
 @media (max-width: 640px) {

@@ -69,7 +69,7 @@ const emit = defineEmits<{
 
 .island-icon {
   font-size: 19px;
-  color: var(--usagi-pink-dark, #C2597F);
+  color: var(--usagi-pink-dark, #B0436B);
   transition: transform 0.2s ease, color 0.2s ease;
 }
 

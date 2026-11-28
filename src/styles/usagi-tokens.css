@@ -1,46 +1,62 @@
 /**
- * Usagi Nest (乌萨奇巢穴) - 官方 Design Tokens
- * 适用于全站各服务 (Files, BBS, Blog, Nav, 及后续新项目)
+ * Usagi Nest (乌萨奇巢穴) - Design Tokens v2.0
+ * 适用于 Usagi Navigation (Sun-Panel Fork) 与全站各服务
  */
 
 :root {
-  /* ================= 1. 色彩体系 (Colors) ================= */
-  /* 背景基底色 */
-  --usagi-bg-base: #FAF2E6;          /* 全局奶油米黄大背景 */
-  --usagi-bg-card: #FFFFFF;          /* 白色卡片与容器 */
-  --usagi-bg-alt: #FFFDF9;           /* 斑马纹/浅层交替底色 */
-  --usagi-bg-hover: rgba(255, 183, 206, 0.08); /* 列表行悬浮高亮 */
+  /* ================= Tier 1: 品牌与表面色阶 (WCAG 2.1 AA Calibrated) ================= */
+  --usagi-bg-base: #FAF2E6;                        /* 全局奶油米黄画布 */
+  --usagi-bg-warm: #FFF2D5;                        /* 暖奶黄兼容常量 */
+  --usagi-bg-card: #FFFFFF;                        /* 白色卡片与弹窗表面 */
+  --usagi-bg-alt: #FFFDF9;                         /* 次级浮层底色 */
+  --usagi-bg-elevated: rgba(255, 253, 249, 0.92);  /* 吸顶分类胶囊栏、悬浮快捷岛表面 */
+  --usagi-bg-hover: rgba(255, 183, 206, 0.10);     /* 列表悬浮态 */
 
-  /* 品牌兔兔粉 (Usagi Pink Accent) */
-  --usagi-pink-primary: #FFB7CE;     /* 乌萨奇核心标志粉 (选中、高亮、装饰) */
-  --usagi-pink-hover: #F28BB6;       /* 交互悬浮高亮粉 */
-  --usagi-pink-dark: #C2597F;        /* 交互深粉/链接/主图标 */
-  --usagi-pink-deep: #9A284E;        /* 行内代码文字/深度强调 */
-  --usagi-pink-wash: rgba(255, 183, 206, 0.18); /* 半透明粉底 (Badge/行内代码底色) */
+  /* 品牌樱粉与玫瑰色阶 */
+  --usagi-pink-primary: #FFB7CE;                   /* 标志樱粉（配深色字 #3A3131 达 7.76:1 AAA） */
+  --usagi-pink-hover: #F28BB6;                     /* 樱粉主按钮悬浮底 */
+  --usagi-pink-solid: #B84771;                     /* 浓郁玫瑰粉（配纯白字 #FFFFFF 达 5.03:1 AA） */
+  --usagi-pink-dark: #B0436B;                      /* 交互深粉/链接/强调图标（奶油底 4.90:1 AA） */
+  --usagi-pink-active: #8F2D52;                    /* 深度悬浮玫红（奶油底 7.09:1 AAA） */
+  --usagi-pink-deep: #9A284E;                      /* 深度文本强调 */
+  --usagi-pink-on-brown: #FFD6E4;                  /* 暖棕顶底栏上的樱粉图标色 (4.20:1 UI AA) */
+  --usagi-pink-wash: rgba(255, 183, 206, 0.18);    /* 半透明粉底 */
+  --usagi-pink-ring: rgba(255, 183, 206, 0.34);    /* 焦点光环 */
 
-  /* 大地暖棕色 (Usagi Earth Brown) */
-  --usagi-brown-footer: #8A7A6A;     /* 通栏沉底页脚背景/强调标号 */
-  --usagi-brown-text: #FFF2D5;       /* 页脚文字暖奶白 */
-  --usagi-brown-mute: rgba(255, 242, 213, 0.82); /* 页脚版权与次要文字 */
-  --usagi-brown-border: #E3D8C8;     /* 卡片外框/表格外框/主边框 */
-  --usagi-brown-border-subtle: rgba(227, 216, 200, 0.65); /* 浅淡次级分割线 */
+  /* 醇厚奶茶暖棕体系（顶栏与页脚同源） */
+  --usagi-brown-header: #766657;                   /* 吸顶通栏顶栏色（配纯白字 5.51:1 AA） */
+  --usagi-brown-footer: #766657;                   /* 吸底通栏页脚色（配 #FFF4DC 5.05:1 AA） */
+  --usagi-brown-text: #FFF4DC;                     /* 页脚暖奶白文字 */
+  --usagi-brown-mute: #F2E7D1;                     /* 页脚版权小字 (4.50:1 AA) */
+  --usagi-brown-border: #E3D8C8;                   /* 标准结构边框 */
+  --usagi-brown-border-strong: #CDBEAD;            /* 悬浮加深边框 */
+  --usagi-brown-border-subtle: rgba(227, 216, 200, 0.65);
 
-  /* 正文与排版文字色 */
-  --usagi-text-main: #3A3131;        /* 正文主色 (温和深棕灰，替代刺眼纯黑) */
-  --usagi-text-muted: rgba(58, 49, 49, 0.65); /* 次级辅助文字/时间戳/文件大小 */
+  /* 正文与辅助文字色阶 */
+  --usagi-text-main: #3A3131;                      /* 正文主色 (11.37:1 AAA) */
+  --usagi-text-secondary: #574B46;                 /* 次级正文 */
+  --usagi-text-muted: #73655E;                     /* 12px 时间戳/计数 (5.04:1 AA) */
 
-  /* ================= 2. 字体栈 (Typography) ================= */
-  --usagi-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Sarasa UI SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --usagi-font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", "Roboto Mono", "Sarasa Mono SC", Menlo, Consolas, monospace;
+  /* ================= Tier 2: 暖调语义状态色 ================= */
+  --usagi-success-text: #2A6B49;
+  --usagi-warning-text: #8A5214;
+  --usagi-danger-text: #A62E46;
+  --usagi-info-text: #2D5B88;
 
-  /* ================= 3. 圆角规范 (Border Radius) ================= */
-  --usagi-radius-sm: 4px;            /* 小徽章/小指示器 */
-  --usagi-radius-md: 6px;            /* 按钮/输入框 */
-  --usagi-radius-lg: 10px;           /* 内容卡片/表格外框/工具栏 */
-  --usagi-radius-pill: 9999px;       /* 胶囊丸状标签 */
+  /* ================= Tier 3: 字体、圆角、尺寸与阴影 ================= */
+  --usagi-font-body: "Sarasa Gothic SC Web", "Sarasa UI SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --usagi-font-mono: "Sarasa Mono SC Web", "Sarasa Mono SC", ui-monospace, SFMono-Regular, "Cascadia Code", "Roboto Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  /* ================= 4. 阴影规范 (Shadows) ================= */
-  --usagi-shadow-card: 0 4px 16px rgba(138, 122, 106, 0.10);  /* 默认卡片柔和微阴影 */
-  --usagi-shadow-hover: 0 8px 24px rgba(138, 122, 106, 0.16); /* 悬浮态深阴影 */
-  --usagi-shadow-sm: 0 2px 10px rgba(138, 122, 106, 0.04);    /* 轻微浮层 */
+  --usagi-container-max: 1320px;
+  --usagi-header-height: 54px;
+  --usagi-header-height-mobile: 48px;
+
+  --usagi-radius-sm: 4px;
+  --usagi-radius-md: 6px;
+  --usagi-radius-lg: 10px;
+  --usagi-radius-pill: 9999px;
+
+  --usagi-shadow-sm: 0 2px 8px rgba(118, 102, 87, 0.06);
+  --usagi-shadow-card: 0 4px 16px rgba(118, 102, 87, 0.10);
+  --usagi-shadow-hover: 0 8px 24px rgba(118, 102, 87, 0.16);
 }

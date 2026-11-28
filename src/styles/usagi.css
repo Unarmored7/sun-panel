@@ -39,10 +39,12 @@ button, input, select, textarea { font-family: inherit; }
 .app-icon-info-text-box-description { opacity: .7; line-height: 1.65; }
 .usagi-footer { margin-top: auto; width: 100%; flex-shrink: 0; background: var(--usagi-brown-footer); color: var(--usagi-brown-text); padding: 18px 16px calc(20px + env(safe-area-inset-bottom,0px)); text-align: center; }
 .usagi-footer-main { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px; }
-.usagi-footer .nav-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: var(--usagi-radius-sm); color: var(--usagi-brown-text); text-decoration: none; font-size: 14px; font-weight: 400; line-height: 1.6; transition: color .18s ease,background .18s ease; }
-.usagi-footer .nav-link svg { color: var(--usagi-pink-primary); width: 14px; height: 14px; }
-.usagi-footer .nav-link:hover, .usagi-footer .nav-link:focus-visible { color: var(--usagi-pink-hover); background: var(--usagi-pink-wash); }
-.usagi-footer .nav-link.is-active { background: rgba(255,255,255,.18); color: #fff; font-weight: 500; }
+.usagi-footer .nav-link { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: var(--usagi-radius-sm); color: var(--usagi-brown-text); text-decoration: none; font-size: 14px; font-weight: 400; line-height: 1.5; transition: color .16s ease,background .16s ease; }
+.usagi-footer .nav-link svg { color: var(--usagi-pink-on-brown, #FFD6E4); width: 14px; height: 14px; transition: color .16s ease; }
+.usagi-footer .nav-link:hover, .usagi-footer .nav-link:focus-visible { color: #FFFFFF; background: rgba(255,255,255,.16); }
+.usagi-footer .nav-link:focus-visible { outline: 2px solid var(--usagi-pink-on-brown, #FFD6E4); outline-offset: 2px; }
+.usagi-footer .nav-link:hover svg { color: #FFE6EE; }
+.usagi-footer .nav-link.is-active { background: rgba(255,255,255,.22); color: #fff; font-weight: 600; }
 .usagi-footer-tagline { margin-top: 8px; color: var(--usagi-brown-mute); font-size: 12px; }
 @media (max-width:640px) {
  .usagi-main { padding: 24px 16px 32px; }

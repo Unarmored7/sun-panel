@@ -216,7 +216,7 @@ onMounted(() => {
   border-radius: 9999px;
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.6);
-  color: var(--usagi-text-muted, #8A7A6A);
+  color: var(--usagi-text-muted, #73655E);
   cursor: pointer;
   transition: all 0.2s ease;
   user-select: none;
@@ -224,13 +224,13 @@ onMounted(() => {
 
 .engine-pill-btn:hover {
   background: var(--usagi-pink-wash, rgba(255, 183, 206, 0.2));
-  color: var(--usagi-pink-dark, #C2597F);
+  color: var(--usagi-pink-dark, #B0436B);
 }
 
 .engine-pill-btn.is-active {
   background: rgba(255, 255, 255, 0.95);
   border-color: var(--usagi-pink-primary, #FFB7CE);
-  color: var(--usagi-pink-dark, #C2597F);
+  color: var(--usagi-pink-dark, #B0436B);
   box-shadow: 0 2px 8px rgba(255, 183, 206, 0.3);
 }
 

@@ -8,6 +8,7 @@ import { deletes, getListByGroupId, saveSort } from '@/api/panel/itemIcon'
 import { getList as getGroupList } from '@/api/panel/itemIconGroup'
 
 import { setTitle, updateLocalUserInfo } from '@/utils/cmn'
+import { brandTitle } from '@/utils/usagiBrand'
 import { useAuthStore, usePanelState } from '@/store'
 import { PanelPanelConfigStyleEnum } from '@/enums'
 import { VisitMode } from '@/enums/auth'
@@ -202,8 +203,7 @@ async function initializePage() {
   loadError.value = false
   try {
     await Promise.all([getList(), panelState.updatePanelConfigByCloud(), updateLocalUserInfo()])
-    if (panelState.panelConfig.logoText)
-      setTitle(panelState.panelConfig.logoText)
+    setTitle(brandTitle(panelState.panelConfig.logoText))
   }
   catch {
     loadError.value = true

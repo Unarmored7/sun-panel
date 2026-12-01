@@ -4,18 +4,21 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import SvgIcon from '@/components/common/SvgIcon/index.vue'
 import { VisitMode } from '@/enums/auth'
 import { t } from '@/locales'
+import { normalizeBrand } from '@/utils/usagiBrand'
 
 interface Props {
   logoText?: string
   clockShow?: boolean
   clockShowSecond?: boolean
   visitMode: VisitMode
+  showActions?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   logoText: '乌萨奇导航',
   clockShow: true,
   clockShowSecond: true,
+  showActions: true,
 })
 
 const emit = defineEmits<{
@@ -37,12 +40,7 @@ const clockTime = computed(() => {
 const weekKeys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']
 const clockDate = computed(() => `${now.value.getMonth() + 1}-${now.value.getDate()} ${t(`deskModule.clock.${weekKeys[now.value.getDay()]}`)}`)
 
-const brandTitle = computed(() => {
-  const text = (props.logoText || '').trim()
-  if (!text || text === 'Sun-Panel' || text === '乌萨奇导航' || /usagi/i.test(text))
-    return { cn: '乌萨奇导航', en: 'Usagi Nav' }
-  return { cn: text, en: 'Usagi Nav' }
-})
+const brandTitle = computed(() => normalizeBrand(props.logoText))
 </script>
 
 <template>
@@ -52,7 +50,7 @@ const brandTitle = computed(() => {
       <div class="header-left">
         <a href="/#/" class="header-brand" aria-label="乌萨奇导航首页">
           <span class="brand-cn">{{ brandTitle.cn }}</span>
-          <span class="brand-dot">·</span>
+          <span class="brand-dot" aria-hidden="true">·</span>
           <span class="brand-en">{{ brandTitle.en }}</span>
         </a>
       </div>
@@ -67,7 +65,7 @@ const brandTitle = computed(() => {
 
         <!-- 管理中心入口 (已登录) -->
         <button
-          v-if="visitMode === VisitMode.VISIT_MODE_LOGIN"
+          v-if="showActions && visitMode === VisitMode.VISIT_MODE_LOGIN"
           type="button"
           class="header-btn manage-btn"
           title="应用管理与设置"
@@ -80,7 +78,7 @@ const brandTitle = computed(() => {
 
         <!-- 登录入口 (访客) -->
         <button
-          v-if="visitMode === VisitMode.VISIT_MODE_PUBLIC"
+          v-if="showActions && visitMode === VisitMode.VISIT_MODE_PUBLIC"
           type="button"
           class="header-btn login-btn"
           aria-label="登录后台"
@@ -177,8 +175,8 @@ const brandTitle = computed(() => {
   padding: 4px 10px;
   height: 30px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: var(--usagi-header-glass-bg, rgba(0, 0, 0, 0.10));
+  border: 1px solid var(--usagi-header-glass-border, rgba(255, 255, 255, 0.32));
   color: #FFFFFF;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -193,7 +191,7 @@ const brandTitle = computed(() => {
 
 .clock-date {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* 微透白胶囊按钮 */
@@ -202,13 +200,13 @@ const brandTitle = computed(() => {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 30px;
-  padding: 0 10px;
+  height: 32px;
+  padding: 0 11px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--usagi-header-glass-border, rgba(255, 255, 255, 0.32));
+  background: var(--usagi-header-glass-bg, rgba(0, 0, 0, 0.10));
   color: #FFFFFF;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
@@ -222,9 +220,16 @@ const brandTitle = computed(() => {
 }
 
 .header-btn:hover {
-  background: rgba(255, 255, 255, 0.26);
-  border-color: rgba(255, 255, 255, 0.38);
+  background: var(--usagi-header-glass-bg-hover, rgba(0, 0, 0, 0.18));
+  border-color: rgba(255, 255, 255, 0.48);
   color: #FFFFFF;
+}
+
+.header-brand:focus-visible,
+.header-btn:focus-visible {
+  outline: 2px solid var(--usagi-pink-on-brown, #FFD6E4);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .header-btn:hover .btn-icon {
@@ -259,7 +264,7 @@ const brandTitle = computed(() => {
     display: none;
   }
   .header-btn {
-    height: 28px;
+    height: 30px;
     padding: 0 8px;
     font-size: 12px;
   }

@@ -7,6 +7,8 @@ import SvgIcon from '@/components/common/SvgIcon/index.vue'
 import { router } from '@/router'
 import { t } from '@/locales'
 import UsagiFooter from '@/components/usagi/UsagiFooter.vue'
+import UsagiHeader from '@/components/usagi/UsagiHeader.vue'
+import { VisitMode } from '@/enums/auth'
 import { languageOptions } from '@/utils/defaultData'
 import type { Language } from '@/store/modules/app/helper'
 
@@ -64,6 +66,7 @@ function handleChangeLanuage(value: Language) {
 
 <template>
   <div class="usagi-page">
+    <UsagiHeader :clock-show="false" :visit-mode="VisitMode.VISIT_MODE_LOGIN" :show-actions="false" />
     <main class="login-container usagi-content">
       <NCard class="login-card" style="border-radius: var(--usagi-radius-lg);">
         <div class="mb-5 flex items-center justify-end">
@@ -118,8 +121,8 @@ function handleChangeLanuage(value: Language) {
           </NButton>
         </div> -->
 
-          <div class="flex justify-center text-slate-300">
-            Powered By <a href="https://github.com/hslr-s/sun-panel" target="_blank" class="ml-[5px] text-slate-500">Sun-Panel</a>
+          <div class="login-powered">
+            Powered By <a href="https://github.com/hslr-s/sun-panel" target="_blank" rel="noopener noreferrer">Sun-Panel</a>
           </div>
         </NForm>
       </NCard>
@@ -133,4 +136,7 @@ function handleChangeLanuage(value: Language) {
 .login-card { width: min(100%, 440px); border: 1px solid var(--usagi-brown-border); box-shadow: var(--usagi-shadow-card); }
 .login-title { text-align: center; margin: 12px 0 24px; }
 .login-title h1 { font-size: 28px; font-weight: 600; color: var(--usagi-text-main); }
+.login-powered { display: flex; justify-content: center; gap: 5px; color: var(--usagi-text-muted); font-size: 13px; }
+.login-powered a { color: var(--usagi-pink-dark); }
+.login-powered a:hover { color: var(--usagi-pink-active); }
 </style>

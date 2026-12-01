@@ -121,6 +121,7 @@ onUnmounted(() => {
         type="button"
         class="usagi-tab-item"
         :class="{ 'is-active': activeId === 'all' }"
+        :aria-pressed="activeId === 'all'"
         @click="handleTabClick('all')"
       >
         <span class="tab-title">全部</span>
@@ -134,6 +135,7 @@ onUnmounted(() => {
         type="button"
         class="usagi-tab-item"
         :class="{ 'is-active': activeId === group.id }"
+        :aria-pressed="activeId === group.id"
         @click="handleTabClick(group.id ?? 'all')"
       >
         <span class="tab-title">{{ group.title }}</span>
@@ -177,12 +179,11 @@ onUnmounted(() => {
   max-width: min(100%, 960px);
   min-width: 0;
   padding: 3px 6px;
-  background: rgba(255, 253, 249, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* Opaque surface: no backdrop-filter repaint while the sticky bar scrolls */
+  background: rgba(255, 253, 249, 0.97);
   border: 1px solid var(--usagi-brown-border, rgba(227, 216, 200, 0.85));
   border-radius: 9999px;
-  box-shadow: 0 4px 18px rgba(138, 122, 106, 0.08);
+  box-shadow: 0 4px 18px rgba(118, 102, 87, 0.08);
   transition: all 0.2s ease;
 }
 

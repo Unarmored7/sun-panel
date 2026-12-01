@@ -32,6 +32,14 @@
   --usagi-brown-border-strong: #CDBEAD;            /* 悬浮加深边框 */
   --usagi-brown-border-subtle: rgba(227, 216, 200, 0.65);
 
+  /* 暖棕顶底栏上的交互胶囊：一律「加深」而非「提亮」（白字 6.46 / 7.32 / 7.86:1） */
+  --usagi-header-glass-bg: rgba(0, 0, 0, 0.10);
+  --usagi-header-glass-bg-hover: rgba(0, 0, 0, 0.18);
+  --usagi-header-glass-border: rgba(255, 255, 255, 0.32);
+  --usagi-footer-link-hover-bg: rgba(0, 0, 0, 0.14);
+  --usagi-footer-link-active-bg: rgba(0, 0, 0, 0.22);
+  --usagi-focus-ring: #B0436B;                     /* 浅色表面焦点环 (≥4.9:1) */
+
   /* 正文与辅助文字色阶 */
   --usagi-text-main: #3A3131;                      /* 正文主色 (11.37:1 AAA) */
   --usagi-text-secondary: #574B46;                 /* 次级正文 */
@@ -59,4 +67,5 @@
   --usagi-shadow-sm: 0 2px 8px rgba(118, 102, 87, 0.06);
   --usagi-shadow-card: 0 4px 16px rgba(118, 102, 87, 0.10);
   --usagi-shadow-hover: 0 8px 24px rgba(118, 102, 87, 0.16);
+  --usagi-shadow-modal: 0 16px 48px rgba(118, 102, 87, 0.16);
 }
